@@ -1,13 +1,14 @@
-# JitenKitsumi - frequency dictionaries for Kitsumi
+# JitenKitsumi - dictionaries for Kitsumi
 
-Word-frequency dictionaries in the Yomitan format, hosted here so that
+Word-frequency dictionaries and an English-Japanese dictionary in the Yomitan format, hosted here so that
 [Kitsumi](https://github.com/Olexify/Kitsumi) can offer them in **Dict -> Get more**
 with one click (they also work in Yomitan and anything that imports Yomitan
 frequency dictionaries). Each word gets its rank - 1 is the most common word.
 
 The files are in the [Releases](https://github.com/Olexify/JitenKitsumi/releases).
-Every file is licensed **CC BY-SA 4.0** (see [LICENSE](LICENSE)); the credits
-below are part of that licence - keep them when you share the files.
+The frequency files are licensed **CC BY-SA 4.0** (see [LICENSE](LICENSE)); the credits
+below are part of that licence - keep them when you share the files. The EJDict file is
+public domain (**CC0 1.0**), see its section.
 
 ## Japanese - Jiten
 
@@ -62,8 +63,20 @@ wordfreq is built from many sources, which ask to be credited:
 
 See [wordfreq's licence section](https://github.com/rspeer/wordfreq#license) for the full list.
 
+## English to Japanese - EJDict
+
+`ejdict_en_ja.zip` (release `ejdict-2026-12-10`) - **[EJDict](https://github.com/kujirahand/EJDict)**
+by kujirahand, an English-Japanese dictionary of about 47,000 words with short, plain Japanese
+meanings, for Japanese speakers learning English. EJDict is public domain under
+**[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)**, and so is this packed copy.
+Packed by Olexify for Kitsumi from EJDict revision `bea8345` (2026-12-10): the meanings are
+unchanged; each run of senses with the same part of speech became one Yomitan entry, labelled
+with the part of speech from EJDict's own `tags.tsv` (e.g. 名詞, 自動詞), and that tag left the
+sense text. All credit goes to kujirahand and EJDict's contributors.
+
 ## Building
 
-The files are made by `tools/build-freq.py` in the Kitsumi source: the Jiten lists are
+EJDict is packed by `tools/build-ejdict.py` in the Kitsumi source (`python tools/build-ejdict.py
+<EJDict clone> ejdict_en_ja.zip`). The frequency files are made by `tools/build-freq.py` in the Kitsumi source: the Jiten lists are
 downloaded from Jiten as they are, the wordfreq ones are made with the `wordfreq` Python
 package (`top_n_list(lang, 50000, wordlist="best")`).
